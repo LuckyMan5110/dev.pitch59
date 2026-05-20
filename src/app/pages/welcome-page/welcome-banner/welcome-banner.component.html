@@ -1,0 +1,101 @@
+<section class="section">
+    <div *ngIf="bannerConfig"
+         class="welcome-container main-banner grid align-items-center justify-content-center">
+        <div class="grid align-items-start justify-content-center no-margins"
+             [ngClass]="{'flex-column': isTablet && isPortraitMode}">
+            <div class="intro-block mb-5"
+                 [ngClass]="{'col-6': isDesktop || (isTablet && !isPortraitMode), 'col-12 mb-5 p-0': isMobile || (isTablet && isPortraitMode)}">
+                <h2 class="desktop-only no-margins">
+                    <span *ngIf="!bannerConfig.isGradientLast"
+                          [ngClass]="{'shock-title': bannerConfig.type === BannersTypesEnum.MainBanner,
+                            'resume-title': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                            'business-title': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                    >{{bannerConfig.gradientTitle}}</span>
+                    {{bannerConfig.whiteTitle}}{{!bannerConfig.isGradientLast ? '.' : ''}}
+                    <span *ngIf="bannerConfig.isGradientLast"
+                          [ngClass]="{'shock-title': bannerConfig.type === BannersTypesEnum.MainBanner,
+                            'resume-title': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                            'business-title': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                    >{{bannerConfig.gradientTitle}}</span>{{bannerConfig.isGradientLast ? '.' : ''}}
+                </h2>
+                <h2 class="mobile-only no-margins">
+                    <span *ngIf="!bannerConfig.isMobileGradientLast"
+                          [ngClass]="{'shock-title': bannerConfig.type === BannersTypesEnum.MainBanner,
+                            'resume-title': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                            'business-title': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                    >{{bannerConfig.mobileGradientTitle || bannerConfig.gradientTitle}}</span>
+                    {{bannerConfig.mobileWhiteTitle || bannerConfig.whiteTitle}}{{!bannerConfig.isMobileGradientLast ? '.' : ''}}
+                    <span *ngIf="bannerConfig.isMobileGradientLast"
+                          [ngClass]="{'shock-title': bannerConfig.type === BannersTypesEnum.MainBanner,
+                            'resume-title': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                            'business-title': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                    >{{bannerConfig.mobileGradientTitle || bannerConfig.gradientTitle}}</span>{{bannerConfig.isMobileGradientLast ? '.' : ''}}
+                </h2>
+
+                <p [ngClass]="{'w-10': isDesktop}">{{bannerConfig.subTitle}}</p>
+
+                <div class="desktop-only grid align-items-center mb-20 no-margins "
+                     [ngClass]="{'justify-content-around': isMobile || (isTablet && isPortraitMode)}">
+                    <div class="col-5 no-padding mr-25">
+                        <button class="button-simple full-width no-padding lg-50-sm-font"
+                                [ngClass]="{'shock-pink': bannerConfig.type === BannersTypesEnum.MainBanner,
+                                    'resume-g6t-bg': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                                    'business-g6t-bg': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                                (click)='createBusiness(bannerConfig.createBtnLink, false)'>
+                            {{bannerConfig.createBtnText}}
+                        </button>
+                    </div>
+
+                    <div class="col-5 no-padding">
+                        <button class="button-simple full-width no-padding border-2 bg-transparent lg-50-sm-font"
+                                [ngClass]="{'gradient-border basic-g6t': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                                (click)="setOutputAction(bannerConfig.secondaryLink, false)">
+                            {{bannerConfig.secondaryBtnText}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center flex flex-column"
+                 [ngClass]="{'col-6': isDesktop || (isTablet && !isPortraitMode), 'col-12': isMobile || (isTablet && isPortraitMode)}">
+
+                <img [ngClass]="{'full-width': !bannerConfig.isSinglePCImage, 'col-6 m-auto': bannerConfig.isSinglePCImage}"
+                    src="{{bannerConfig.imgBannerUrl}}" alt="carousel">
+                
+                <div class="mobile-only grid align-items-center mt-7"
+                    [ngClass]="{'justify-content-around': isMobile || (isTablet && isPortraitMode)}">
+                    <div class="col-6">
+                        <button class="text-sm button-simple full-width no-padding col-6"
+                                [ngClass]="{'shock-pink': bannerConfig.type === BannersTypesEnum.MainBanner,
+                                    'resume-g6t-bg': bannerConfig.type === BannersTypesEnum.ResumeBanner,
+                                    'business-g6t-bg': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                                (click)='createBusiness(bannerConfig.createBtnLink, true)'>
+                            {{bannerConfig.createBtnText}}
+                        </button>
+                    </div>
+
+                    <div class="col-6">
+                        <button class="text-sm button-simple full-width no-padding border-2 bg-transparent col-6"
+                                [ngClass]="{'gradient-border basic-g6t': bannerConfig.type === BannersTypesEnum.BusinessBanner}"
+                                (click)="setOutputAction(bannerConfig.secondaryLink, false)">
+                            {{bannerConfig.secondaryBtnText}}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="welcome-container">
+        <!--    It will be a Slider-->
+        <div class="grid justify-content-between align-content-center partners-list">
+            <div class="grid justify-content-center align-content-center no-padding no-margins"
+                 *ngFor="let partner of partnersListUrls">
+                <img [src]="partner.url" [alt]="partner.title">
+            </div>
+        </div>
+    </div>
+</section>
+

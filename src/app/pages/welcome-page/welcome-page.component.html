@@ -1,0 +1,457 @@
+<app-welcome-banner
+        [bannerType]="BannerTypesEnum.MainBanner"
+        (openModal)="showOurPitchModal = true"
+        (navigateTo)="goToPage('/pricing')">
+</app-welcome-banner>
+
+<section class="section top-down-gradient">
+  <div class="welcome-container">
+    <div class="grid align-items-center justify-content-around tabs-content">
+        <div class="gradient-block resume-block md:col-8 lg:col-5 col-12" [ngClass]="{ 'mb-3 p-4': isMobile}">
+            <div class="gradient-title">
+                <h2 class="text-center no-margins small-text">Job Seeking</h2>
+            </div>
+
+            <ul class="text-2xl">
+                <li>Stand out and be heard with a Resume PitchCard</li>
+                <li>Network your PitchCard to friends, family, and potential employers</li>
+                <li>Search for job positions on the Job Search Carousel</li>
+            </ul>
+
+            <div class="col-8 margin-centered">
+                <button class="button-simple bg-transparent uppercase full-width gradient-border resume-g6t"
+                        [routerLink]="'/jobs'">
+                    LEARN MORE
+                </button>
+            </div>
+        </div>
+
+        <div class="gradient-block business-block md:col-8 lg:col-5 col-12" [ngClass]="{'p-4': isMobile}">
+            <div class="gradient-title">
+                <h2 class="text-center no-margins small-text">Business</h2>
+            </div>
+
+            <ul class="text-2xl">
+                <li>Pitch your services, products, and job positions on a variety of PitchCards</li>
+                <li>Get PitchCards for each of your team members</li>
+                <li>Hire and recruit job seekers</li>
+                <li>Spread your nonprofit mission or cause</li>
+            </ul>
+
+            <div class="col-8 margin-centered">
+                <button class="button-simple bg-transparent uppercase full-width gradient-border basic-g6t"
+                        [routerLink]="'/business'">
+                    LEARN MORE
+                </button>
+            </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!--<section class="section center-gradient hiring-section">-->
+<!--  <div class="container">-->
+<!--    <div class="grid align-items-center">-->
+<!--      <div class="intro-block"-->
+<!--           [ngClass]="{'col-5': isDesktop || isTablet, 'col-12': isMobile}">-->
+<!--        <div class="shock-title" [ngClass]="{'text-center': isMobile}">-->
+<!--          <h1 class="no-margins">-->
+<!--            Hiring-->
+<!--          </h1>-->
+
+<!--          <h2 class="no-margins">just got personal</h2>-->
+<!--        </div>-->
+
+<!--        <div class="main-video-mob">-->
+<!--          <div class="position-relative">-->
+<!--            <video class="video" #mainVideoMob-->
+<!--                   [ngStyle]="{'display': 'block'}" disablePictureInPicture-->
+<!--                   preload="metadata" playsinline-->
+<!--                   [poster]="playerVideos[WelcomeVideosEnum.MainVideo].posterImgUrl"-->
+<!--                   (timeupdate)="onTimeUpdateMainVideo($event)"-->
+<!--                   webkit-playsinline="true">-->
+<!--            </video>-->
+
+<!--            <div class="play-overlay">-->
+<!--              <div class="play-icon pointer" (click)="handleWatchDemo(playerVideos[WelcomeVideosEnum.MainVideo])"></div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="mb-20 col-9 no-padding" [ngClass]="{'col-10': isTablet}"-->
+<!--             [ngStyle]="{'marginRight': isMobile ? 'auto' : '', 'marginLeft': isMobile ? 'auto' : ''}">-->
+<!--          <div class="button-simple full-width no-padding shock-pink lg-50" [ngClass]="{'margin-centered': isMobile}"-->
+<!--               (click)='createBusiness()'>CREATE A PITCHCARD-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="mb-20 col-9 no-padding" [ngClass]="{'col-10': isTablet}"-->
+<!--             [ngStyle]="{'marginRight': isMobile ? 'auto' : '', 'marginLeft': isMobile ? 'auto' : ''}">-->
+<!--          <div class="button-simple full-width no-padding lg-50 gradient-border-pink bg-inherit"-->
+<!--               (click)="showRequestDemoDialog = true">-->
+<!--            <div class="gradient-border-text">-->
+<!--              <p class="no-margins">REQUEST A DEMO</p>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="search-navigation grid align-items-center no-margins"-->
+<!--             [ngClass]="{'justify-content-center': isMobile}">-->
+<!--          <span class="color-white mr-3">SEARCH FOR</span>-->
+
+<!--          <div class="dropdown-wrap">-->
+<!--            <p-dropdown [options]="pitchCardTypesOptions"-->
+<!--                        optionLabel="label"-->
+<!--                        [styleClass]="'transparent-dropdown transparent-bg'"-->
+<!--                        [virtualScroll]="true"-->
+<!--                        scrollHeight="95px"-->
+<!--                        [itemSize]="pitchCardTypesOptions.length"-->
+<!--                        [(ngModel)]="selectedPitchCardType">-->
+<!--            </p-dropdown>-->
+<!--          </div>-->
+
+<!--          <div class="submit-arrow pointer"-->
+<!--               (click)="goToPage($event, '/search', selectedPitchCardType?.searchParams ? selectedPitchCardType.searchParams : null)">-->
+<!--            <span class="pi pi-arrow-right"></span>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="main-video-desk" [ngClass]="{'col-7': isDesktop || isTablet}">-->
+<!--        <div class="position-relative">-->
+<!--          <video class="video" #mainVideo-->
+<!--                 [ngStyle]="{'display': 'block'}" disablePictureInPicture-->
+<!--                 preload="metadata" playsinline-->
+<!--                 [poster]="playerVideos[WelcomeVideosEnum.MainVideo].posterImgUrl"-->
+<!--                 (timeupdate)="onTimeUpdateMainVideo($event)"-->
+<!--                 webkit-playsinline="true">-->
+<!--          </video>-->
+
+<!--          <div class="play-overlay" *ngIf="isPlayMainVideo">-->
+<!--            <div class="play-icon pointer" (click)="handleWatchMainVideo()"></div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<!--<div class="scroll-horizontal" #scrollWrapper>-->
+<!--  <section class="section center-gradient hiring-section"-->
+<!--           *ngFor="let screen of screenList let i = index" [id]="'section&#45;&#45;' + i">-->
+<!--    <div class="navigation-block" *ngIf="!isMobile">-->
+<!--        <div class="grid justify-content-center">-->
+<!--          <span class="pi pi-chevron-left"-->
+<!--                [ngClass]="{'pointer': i > 0, 'disable':  i === 0}"-->
+<!--                (click)="scrollToSection({currentIndex: i, scrollIndex: i - 1})">-->
+<!--          </span>-->
+<!--          <span class="pi" *ngFor="let bullet of paginationBullets let j = index"-->
+<!--                (click)="scrollToSection({currentIndex: i, scrollIndex: j})"-->
+<!--                [ngClass]="{'pi-circle-on disable': j === i, 'pi-circle-off pointer': j !== i}">-->
+<!--          </span>-->
+<!--          <span class="pi pi-chevron-right"-->
+<!--                [ngClass]="{'pointer': i < paginationBullets.length - 1, 'disable':  i === paginationBullets.length - 1}"-->
+<!--                (click)="scrollToSection({currentIndex: i, scrollIndex: i + 1})">-->
+<!--          </span>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    <div class="container">-->
+<!--      <div class="grid justify-content-between"-->
+<!--          [ngClass]="{'align-items-center': isDesktop, 'align-items-start ': isTablet || isSmallTabletFlip || isBigTabletFlip,-->
+<!--              'flex-column': !isDesktop && !isSmallTabletFlip && !isBigTabletFlip}">-->
+<!--        <div class="intro-block intro-content {{screen.businessType}}"-->
+<!--             [ngClass]="{'col-7': isDesktop || isSmallTabletFlip || isBigTabletFlip, 'col-12': !isDesktop && !isSmallTabletFlip && !isBigTabletFlip}">-->
+<!--          <div class="shock-title" [ngClass]="{'text-center': !isDesktop && !isSmallTabletFlip && !isBigTabletFlip}">-->
+<!--            <h1 class="no-margins text-nowrap">-->
+<!--              {{screen.title}}-->
+<!--            </h1>-->
+
+<!--            <h2 class="no-margins">{{screen.description}}</h2>-->
+<!--          </div>-->
+
+<!--          <div class="col-12" *ngIf="!isDesktop && !isSmallTabletFlip && !isBigTabletFlip"-->
+<!--              [ngClass]="{'col-12': isMobile && !isMobileFlip, 'col-6 margin-centered': isTablet || isMobileFlip}">-->
+<!--            <div class="grid justify-content-center align-items-center">-->
+<!--              <div class="col-10" [ngStyle]="{'background-image': isTablet ? 'url(assets/images/welcome/' + screen.imageSrc : '', 'height': isTablet ? phoneHeight + 'px' : ''}"-->
+<!--                   style="background-size: cover;">-->
+<!--                <img *ngIf="isMobile" class="full-width" [src]="'assets/images/welcome/' + screen.imageSrc" alt="{{screen.businessType}}">-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+
+<!--          <div class="intro-block-btn" [ngClass]="{'col-10': !isMobile, 'col-12': isMobile && !isMobileFlip,-->
+<!--              'col-6 margin-centered': isMobileFlip,-->
+<!--              'col-11': isSmallTabletFlip}">-->
+<!--            <div class="mb-30">-->
+<!--              <div class="button-simple shock-pink lg-50 full-width text-nowrap"-->
+<!--                   [ngClass]="{'lg-50': !isMobile, 'sm-35': isMobile}"-->
+<!--                   (click)='createBusiness()'>{{screen.mainBtn}}-->
+<!--              </div>-->
+<!--            </div>-->
+
+<!--            <div class="grid" [ngClass]="{'justify-content-between': screen.videoBtn, 'justify-content-center': !screen.videoBtn}">-->
+<!--              <div [ngClass]="{'col-6': isDesktop, 'md:col-6 margin-centered': isTablet, 'col-9 margin-centered': isMobile}">-->
+<!--                <div class="button-simple bg-inherit welcome-demo-button sm no-margins full-width {{'search-' + screen.businessType}}"-->
+<!--                     (click)="goToPage($event,'/search', {types: screen.searchType})">-->
+<!--                  <img src="assets/images/search-main-white.svg" alt="{{'lbl_img_alt_logo' | translate}}">-->
+<!--                  <span>{{screen.searchBtn}}</span>-->
+<!--                </div>-->
+<!--              </div>-->
+
+<!--              <div [ngClass]="{'col-6': isDesktop, 'md:col-6 margin-centered': isTablet, 'col-9 margin-centered': isMobile}"-->
+<!--                   *ngIf="screen.videoBtn">-->
+<!--                <div class="button-simple bg-inherit welcome-demo-button sm no-margins full-width {{'demo-' + screen.businessType}}"-->
+<!--                     (click)='handleWatchDemo(calculateWatchDemoConfig(screen.businessType))'>-->
+<!--                  <img src="assets/images/play-icon-white-transapent.svg" alt="{{'lbl_img_alt_logo' | translate}}">-->
+<!--                  <span>SEE HOW IT WORKS</span>-->
+<!--                </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div [ngClass]="{'col-5': isDesktop, 'col-4': isTablet}" *ngIf="isDesktop || isSmallTabletFlip || isBigTabletFlip">-->
+<!--          <div class="grid justify-content-end">-->
+<!--            <div [ngClass]="{'col-10': !laptop}">-->
+<!--              <img class="full-width " [ngStyle]="{'height': laptop && isDesktop ? '80vh' : 'unset'}" [src]="'assets/images/welcome/' + screen.imageSrc" alt="{{screen.businessType}}">-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <div class="section center-gradient hiring-section" *ngIf="i === screenList.length - 1" style="position: absolute; bottom: -100%;  min-width: 120%; transform: translate(-2%, 0);"></div>-->
+<!--  </section>-->
+<!--</div>-->
+
+<!--<section class="section smartphone-section center-gradient" #smartbanner>-->
+<!--  <div [ngClass]="{'container': !isMobile, 'margin-centered': isMobile}">-->
+<!--    <div class="grid align-items-start" [ngClass]="{'flex-column': isMobile}">-->
+
+<!--      <div class="text-center col-12" *ngIf="isMobile">-->
+<!--        <h1 class="no-margins"> PitchCards </h1>-->
+<!--        <h2 class="color-white no-margins text-nowrap mt-20"> Your next great customer,</h2>-->
+<!--        <h2 class="color-white no-margins text-nowrap">job, or employee is just 59 </h2>-->
+<!--        <h2 class="color-white no-margins text-nowrap mb-20">seconds away. </h2>-->
+<!--      </div>-->
+
+<!--      <div class="xl:col-3 lg:col-4 col-12"-->
+<!--           [ngStyle]="{'marginTop': !(isMobile || isTablet) ? '60px' : ''}" [ngClass]="{'mt-15': isTablet}">-->
+<!--        <div class="steps-list" *ngIf="!(isMobile || tablet)">-->
+<!--          <div *ngFor="let item of videoItems let i = index" class="pointer step-item"-->
+<!--               [ngClass]="{'active': item.active}" (click)="changeVideo(i, false)">-->
+<!--            <div class="title"> {{item.title}} </div>-->
+<!--            <div class="desc"> {{item.desc}} </div>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="mobile-carousel" *ngIf="(isMobile || tablet) && videoItems?.length">-->
+<!--          <swiper class="swiper-container tabs-swiper" [config]="tabsSwiperConfig"-->
+<!--                  (slideChange)="changeVideo(tabsSwiper.directiveRef.instance.activeIndex - 1, true)" #tabsSwiper>-->
+<!--            <div class="swiper-slide" *ngFor="let item of videoItems; let index = index;">-->
+<!--              <div class="pointer step-item">-->
+<!--                <div class="title"> {{item.title}} </div>-->
+<!--                <div class="desc"> {{item.desc}} </div>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </swiper>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="xl:col-6 md:col-4" [ngClass]="{'md:col-6': tablet, 'md:col-4': !tablet && isTablet, 'col-12': isMobile}">-->
+<!--        <div class="smartphone pointer"  (click)="handlePauseVideo(smartVideo, !isPlayVideo)">-->
+<!--          <video class="video" #smartVideo-->
+<!--                 [ngStyle]="{'display': 'block'}" disablePictureInPicture-->
+<!--                 style="height:100%; width:100%" (timeupdate)="onTimeUpdate($event)" preload="metadata" playsinline-->
+<!--                 webkit-playsinline="true"></video>-->
+<!--          <div class="pause pi pi-play pointer color-white" *ngIf="!isPlayVideo"></div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="xl:col-3 md:col-4 col-12 text-center"-->
+<!--           [ngStyle]="{'marginTop': !(isMobile || isTablet) ? '60px' : ''}"-->
+<!--           [ngClass]="{'md:col-6': tablet, 'mt-15': isTablet}" *ngIf="!isMobile">-->
+<!--        <h1 class="no-margins"> PitchCards </h1>-->
+<!--        <h2 class="color-white no-margins text-nowrap"> Your next great customer,</h2>-->
+<!--        <h2 class="color-white no-margins text-nowrap">job, or employee is just 59 </h2>-->
+<!--        <h2 class="color-white no-margins text-nowrap">seconds away. </h2>-->
+
+<!--        <div class="qrcode col-12 text-center no-padding">-->
+<!--            <div class="grid align-items-center justify-content-center">-->
+<!--                <app-angularx-qrcode [qrdata]="'https://pitch59.com/card/pitch59-inc'" [size]="150"-->
+<!--                                     [level]="'M'"></app-angularx-qrcode>-->
+<!--            </div>-->
+
+<!--            <p class="color-white mb-6">Scan to experience a PitchCard on your phone.</p>-->
+
+<!--            <div class="button-simple shock-pink welcome-hero-button full-width mb-3 text-nowrap"-->
+<!--                 [ngClass]="{'lg-60': !isTablet && !laptop, 'lg-50': isTablet || laptop }"-->
+<!--                 (click)='createBusiness()'>-->
+<!--              Create a PitchCard-->
+<!--            </div>-->
+
+<!--            <div class="button-simple full-width no-padding gradient-border bg-inherit"-->
+<!--                 [ngClass]="{'lg-60': !isTablet && !laptop, 'lg-50': isTablet || laptop }"-->
+<!--                 (click)="showRequestDemoDialog = true">-->
+<!--                <div class="gradient-border-text">-->
+<!--                    <p class="no-margins">REQUEST A DEMO</p>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="col-12 app-download" *ngIf="isMobile">-->
+<!--          <div class="app-download-text">-->
+<!--              <div class="buttons mb-20">-->
+<!--                  <a href='https://apps.apple.com/us/app/pitch59/id1502156356' class="full-width text-center">-->
+<!--                      <img src="../../../assets/images/app-dl-buttons/apple-badge.svg" alt="app-store-download">-->
+<!--                  </a>-->
+<!--                  <a href='https://play.google.com/store/apps/details?id=com.pitch.fiftynine'-->
+<!--                     class="full-width text-center">-->
+<!--                      <img src="../../../assets/images/app-dl-buttons/google-badge.svg" alt="google-store-download">-->
+<!--                  </a>-->
+<!--              </div>-->
+
+<!--              <div class="margin-centered" style="width: max-content;">-->
+<!--                  <div class="button-simple shock-pink welcome-hero-button lg-50 mb-3"-->
+<!--                       (click)='createBusiness()'>-->
+<!--                      Create a PitchCard-->
+<!--                  </div>-->
+
+<!--                  <div class="button-simple gradient-border bg-inherit lg-50"-->
+<!--                       (click)="showRequestDemoDialog = true">-->
+<!--                      <div class="gradient-border-text">-->
+<!--                          <p class="no-margins">REQUEST A DEMO</p>-->
+<!--                      </div>-->
+<!--                  </div>-->
+<!--              </div>-->
+
+<!--          </div>-->
+<!--      </div>-->
+
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<!--<section class="section bg-black">-->
+<!--  <div  [ngClass]="{'container': !isMobile, 'margin-centered': isMobile}">-->
+
+<!--    <div class="grid justify-content-between align-items-start partners" *ngIf="!isMobile">-->
+<!--      <div class="bg-white text-center partner-card pointer" (click)="openLinkInNewTab($event, partner.link)"-->
+<!--           *ngFor="let partner of newPartnersList">-->
+<!--        <div class="partner-card-logo mb-2 mt-10">-->
+<!--          <img src="{{partner.logo}}" alt="Logo" style="height: unset">-->
+<!--        </div>-->
+
+<!--        <div class="partner-card-desc">-->
+<!--          {{partner.desc}}-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <div class="grid justify-content-between align-items-start partners" *ngIf="isMobile && newPartnersList?.length">-->
+<!--      <swiper class="swiper-container partners-swiper" [config]="partnersSwiperConfig" #partnersSwiper>-->
+<!--        <div class="swiper-slide" *ngFor="let partner of newPartnersList">-->
+<!--          <div class="bg-white text-center partner-card pointer" (click)="openLinkInNewTab($event, partner.link)">-->
+<!--            <div class="partner-card-logo mb-2 mt-10">-->
+<!--              <img src="{{partner.logo}}" alt="Logo">-->
+<!--            </div>-->
+
+<!--            <div class="partner-card-desc">-->
+<!--              {{partner.desc}}-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </swiper>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<!--<section class="section how-to-section" [ngClass]="{'center-gradient': isShowBlockHowTo || !isMobile}">-->
+<!--  <div class="container">-->
+<!--    <div class="section-header text-center" *ngIf="isShowBlockHowTo"-->
+<!--         [ngClass]="{'mb-2': !isMobile, 'mb-30': isMobile}" >-->
+<!--      <span class="section-header-title">-->
+<!--        How to create your PitchCard in less than 59 seconds:-->
+<!--      </span>-->
+<!--    </div>-->
+
+<!--    <div class="justify-content-between justify-content-center" *ngIf="isShowBlockHowTo"-->
+<!--         [ngClass]="{'flex-column justify-content-center mb-20': isMobile, 'mb-2 grid': !isMobile}">-->
+<!--      <div class="get-started-card bg-white" [ngClass]="{'mb-15': isMobile}">-->
+<!--        <div class="get-started-text text-center" [ngClass]="{'mb-2': isMobile, 'mb-15': !isMobile}">Create your PitchCard</div>-->
+
+<!--        <div class="video-block" (click)="openPlayer(videoDemoURL)" >-->
+<!--          <video class="video" disablePictureInPicture-->
+<!--                 style="height: 100%; width: 100%; display: block; background-color: #C4C4C4" #createPlayer preload="metadata" playsinline [autoplay]="true"-->
+<!--                 [id]="'videoPlayer'+ index" webkit-playsinline="true">-->
+<!--          </video>-->
+<!--          <span class="big-video-svg {{businessDetails?.businessType}}"></span>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="get-started-card bg-white">-->
+<!--        <div class="get-started-text text-center" [ngClass]="{'mb-2': isMobile, 'mb-15': !isMobile}">Record your first pitch</div>-->
+
+<!--        <div class="video-block" (click)="openPlayer(videoDemoURL)" [ngClass]="{'mb-2': isMobile}">-->
+<!--          <video class="video" disablePictureInPicture-->
+<!--                 style="height: 100%; width: 100%; display: block; background-color: #C4C4C4" #recordPlayer preload="metadata" playsinline [autoplay]="true"-->
+<!--                 [id]="'videoPlayer'+ index" webkit-playsinline="true">-->
+<!--          </video>-->
+<!--          <span class="big-video-svg {{businessDetails?.businessType}}"></span>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</section>-->
+
+<div class="watch-demo-dialog">
+  <p-dialog
+          [(visible)]="showVideoPlayer"
+          [modal]="true"
+          [blockScroll]="true"
+          styleClass="video-player-dialog"
+          [style]="{'width':'800px', 'maxWidth': '100%' }"
+          [draggable]="false"
+          [dismissableMask]="true"
+          [resizable]="false"
+          [showHeader]="true"
+          (onHide)="detachMedia()"
+  >
+    <app-video-js-player
+            [autoplay]="true"
+            [isVideoMirrored]='isVideoMirrored'
+            [muxVideoId]='selectedVideoUrl'
+            [posterUrl]="posterImageUrl"
+            *ngIf='showVideoPlayer && selectedVideoUrl'
+            #videoPlayer
+    ></app-video-js-player>
+  </p-dialog>
+</div>
+
+<div class="preview-pitchcard-dialog">
+    <p-dialog
+            [(visible)]="showOurPitchModal"
+            [modal]="true"
+            [blockScroll]="true"
+            [draggable]="false"
+            [dismissableMask]="true"
+            [resizable]="false"
+            [showHeader]="true"
+            styleClass="preview-pitchcard">
+        <div class="dialog-content" *ngIf="showOurPitchModal">
+            <app-search-result-thumbnail
+                #businessCard
+                [businessDetails]="watchOurPitchBusiness"
+                [scale]="isMobile ? 0.8 : 1"
+                (isVideoLoaded)="setupCard()"
+                (companyImages)="handlePitchCardTitleClick($event)"
+            ></app-search-result-thumbnail>
+        </div>
+    </p-dialog>
+</div>
+
+<app-pitchcard-modals-wrapper [uniqueId]="uniqueId"></app-pitchcard-modals-wrapper>
+
+

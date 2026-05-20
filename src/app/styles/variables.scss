@@ -1,0 +1,200 @@
+// Colors
+$white: #fff;
+$welcome-title: #151414;
+$welcome-hero-link: #25AFB5;
+$cardPrice: #4d4d4d;
+$backgroundGray: #f2f2f2;
+$borderGray: #ccc;
+$bodyBgColor: #DDD;
+$pale-blue: #f5f8fa;
+$pitch-blue: #e1f0f4;
+$catskill-white: #e0eef0;
+$app-gradient: #074c7b;
+$smart-blue: #577b8e;
+$reviews: #eaf6f9;
+$mainContentBgColor: #EEE;
+$secColor: #3a93bf;
+$topBarBgColor: #009688;
+$topBarItemHoverBgColor: #00877B;
+$linkColor: #25AFB5;
+$headerEmailColor: #777;
+$topBarTextColor: $white;
+$signupbtn: #0B0817;
+$titleColor: #47B5B7;
+$borderColor: #DCDCDC;
+$NotFoundColor: #729caa;
+$tableRowHoverColor: #F3FBFB;
+$sidebarBgColor: #222D32;
+$sidebarMenuTextColor: #DDD;
+$sideBarHoverBgColor: #1C1F22;
+$sidebarMenuHoverTextColor: $white;
+$signInBgColor: #009688;
+$headerFontSize: 24px;
+$buttonDefaultTextColor: $white;
+$buttonDefaultBgColor: #02AAB0;
+$pageHeaderBgColor: #DDD;
+$panelDivBgColor: $white;
+$footerBgColor: #FAFAFA;
+$footerMenuColor: #7D7D7D;
+$loginHeadingColor: #007A9B;
+$labelColor:  #3F4349;
+$infoLabelColor: #3D4246;
+$headingColor: $labelColor;
+$hrColor: #BABABA;
+$anchorColor: #1B7BE3;
+
+//Status Color
+$draft: rgb(228, 226, 226);
+$pending: rgb(240, 241, 137);
+$active: rgb(121, 245, 131);
+$rejected: rgb(247, 86, 113);
+$paused: #E8AD01;
+
+// Forms
+
+$formFieldTopBottomMargin: 6px;
+$formFieldLeftRightMargin: 0;
+$inputFieldsBgColor: $white;
+$inputFieldBorderColor: #E7E7E7;
+$inputTextHeight: 30px;
+$countColor: #C0C2C4;
+
+$redShadeColor: #F04A49;
+
+// Pring NG
+
+$fontFamily: 'Lato', sans-serif;
+$fontSize: 14px;
+$borderRadius: 2px;
+$disabledOpacity: .35;
+
+// Header
+$headerBorderWidth: 1px;
+$headerBorderColor: $white;
+$headerBgColor: $white;
+$headerTextColor: #444;
+$headerFontWeight: bold;
+$headerIconTextColor: #444;
+
+// Content
+$contentBorderWidth: 1px;
+$contentBorderColor: #DDD;
+$contentBgColor: $white;
+$contentTextColor: #444;
+
+// Default State
+$stateDefaultBorderWidth: 1px;
+$stateDefaultBorderColor: #DDD;
+$stateDefaultBgColor: #F6F6F6;
+$stateDefaultTextColor: #25AFB5;
+
+// Active State
+$stateActiveBorderColor: #DDD;
+$stateActiveBgColor: $white;
+$stateActiveTextColor: #25AFB5;
+
+// Highlight State
+$stateHighlightBorderColor: #25AFB5;
+$stateHighlightBgColor: #25AFB5;
+$stateHighlightTextColor: $white;
+
+// Focus State
+$stateFocusBorderColor: #25AFB5;
+$stateFocusBgColor: #25AFB5;
+$stateFocusTextColor: $white;
+
+// Error State
+$stateErrorBorderColor: #DDD;
+$stateErrorBgColor: $white;
+$stateErrorTextColor: #FF3366;
+
+// Hover State
+$stateHoverBorderColor: #25AFB5;
+$stateHoverBgColor: #25AFB5;
+$stateHoverTextColor: $white;
+
+// Forms
+$inputBgColor: $white;
+$inputTextColor: #444;
+$invalidInputBorderColor: #FF3366;
+
+// Glow messages
+$growlMessageErrorColor: #F44336;
+$growlMessageSuccessColor: #4CAF50;
+
+// Grid
+$gridHeaderTextColor: $white;
+$gridHeaderBgColor: $topBarBgColor;
+$gridHeaderBorderColor: $topBarBgColor;
+$gridBtnColorDanger: #D9534F;
+$gridBtnColorDangerFocus: #C9302C;
+$gridBtnColorSuccess: #5CB85C;
+$gridBtnColorSuccessFocus: #449D44;
+$loaderBgColor: transparent;
+
+// business
+
+$BgBackColor: #F9F9F9;
+$bgFileUpload: #9E9E9E;
+$InputSwitchOn: #39B54A;
+$InputSwitchOff: #34AA44;
+$myBusinessBorder: #ADADBD;
+$mybusinessNewCustomer: #D45161;
+$mybusinessReview: #F5C023;
+$payNowbtn: #E54256;
+$toastBgColor: #FF3366;
+$black: #000;
+$starIconColor: #F5A623;
+$swiperOverlay: #2D3149;
+$cardBusinessName: #616161;
+$review: #ff9800;
+$smsColor: #007a9b;
+$resumeCardColor: #D52C2C;
+$serviceCardColor: #F7CE37;
+$jobCardColor: #28B256;
+
+// mainSection
+$bordersSection: #707070;
+$sectionShadow: 0px 4px 8px #00000080;
+$calendlyActive: #43a5ea;
+$calendlyActiveBg: #f0fbff;
+
+//Teams layout
+$textColor: #666363;
+$activeColor: #25AFB5;
+$placeHolder: #C4C4C4;
+$logoBtnBgColor: #cecece;
+$teamMainDiscountColor: #1171B5;
+$teamMainBorderColor: #25AEB4;
+$profileItem: #646363;
+$tableTextColor: #A9A9A9;
+
+$containerWidth: 1280px;
+
+$promoCodeBadge: #B74AEA;
+
+
+// Gradient colors
+
+$basicGradientColor: linear-gradient(to right, #4AB7B9, #21939D, #21939D, #4AB7B9);
+$jobGradientColor: linear-gradient(to right, #25D56C, #30B956, #30B956, #25D56C);
+$resumeGradientColor: linear-gradient(to right, #E23D49, #CF2A32, #CF2A32, #E23D49);
+$nonprofitGradientColor: linear-gradient(to right, #FADD5B, #F5C827, #F5C827, #FADD5B);
+
+$shockPinkGradientColor: linear-gradient(90deg, #F160D9 14%, #7630FB 100%);
+
+$jobGradient: linear-gradient(91.64deg, #1DFF85 4.97%, #0B9128 105.09%);
+$resumeGradient: linear-gradient(91deg, #EF475F 5.86%, #D00D60 96.83%);
+$serviceGradient: linear-gradient(93.24deg, #FFE77E 5.05%, #F6C929 112.34%);
+$basicGradient: linear-gradient(90.81deg, #7CDEE3 9.35%, #0F81D9 108.57%);
+$productGradient: linear-gradient(93.24deg, #A16DF8 15.4%, #591FFF 109.44%);
+
+
+$webkitWhiteMask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+$jobWebkitG6t: -webkit-linear-gradient(91.64deg, #1DFF85 4.97%, #0B9128 105.09%);
+$resumeWebkitG6t: -webkit-linear-gradient(91deg, #EF475F 5.86%, #D00D60 96.83%);
+$basicWebkitG6t: -webkit-linear-gradient(90.81deg, #7CDEE3 9.35%, #0F81D9 108.57%);
+$serviceWebkitG6t: -webkit-linear-gradient(93.24deg, #FFE77E 5.05%, #F6C929 112.34%);
+$productWebkitG6t: -webkit-linear-gradient(93.24deg, #A16DF8 15.4%, #591FFF 109.44%);
+
+

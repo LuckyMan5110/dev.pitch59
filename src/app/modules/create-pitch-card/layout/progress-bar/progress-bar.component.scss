@@ -1,0 +1,44 @@
+@import '../../../../styles/variables.scss';
+
+.progress-bar-wrapper {
+    position: relative;
+    display: flex;
+    height: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: none;
+
+    .filled {
+        width: 0%;
+        border: none;
+        height: 100%;
+        background-color: #5da7ad;
+    }
+
+    .transition {
+        background-color: #5da7ad;
+        border: none;
+        height: 100%;
+        width: 10%;
+        background: linear-gradient(to right, #5da7ad, rgb(255,52,102));
+    }
+
+    .not-filled {
+        width: 90%;
+        border: none;
+        height: 100%;
+        background-color:  rgb(255,52,102);;
+    }
+
+    .percents {
+        top: 1px;
+        font-size: 1rem;
+        color: $white;
+        position: absolute;
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        text-align: center;
+    }
+}

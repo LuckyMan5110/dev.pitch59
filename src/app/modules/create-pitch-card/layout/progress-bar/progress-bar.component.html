@@ -1,0 +1,16 @@
+<div class="progress-bar-wrapper">
+    <div class="filled"
+        [ngStyle]="{width: getPercentsProgress().filledPercent + '%'}"
+    ></div>
+    <div
+        *ngIf="getPercentsProgress().emptyPercent"
+        class="transition" 
+        [ngStyle]="{background: !getPercentsProgress().emptyPercent && 'linear-gradient(to right, #5da7ad, rgb(255,52,102);)'}"
+    ></div>
+    <div class="not-filled"
+        [ngStyle]="{width: getPercentsProgress().emptyPercent + '%'}"
+    ></div>
+    <div class="percents">
+        {{totalPercents}}%
+    </div>
+</div>
